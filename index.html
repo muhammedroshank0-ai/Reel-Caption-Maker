@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Caption Maker</title>
+<style>
+body { font-family: Arial; background: #fff4e6; }
+.card { width: 320px; margin: 30px auto; padding: 20px; background: white; border-radius: 12px; }
+input, select, button, textarea { width: 100%; padding: 10px; margin-bottom: 8px; box-sizing: border-box; }
+button { background: #ff6b00; color: white; border: 0; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="card">
+<h3>&#128248; Reel Caption Maker</h3>
+<input id="co" placeholder="Your company name">
+<input id="name" placeholder="Product name">
+<input id="price" type="number" placeholder="MRP">
+<input id="off" type="number" placeholder="Discount %">
+<select id="style">
+  <option value="classic">Classic</option>
+  <option value="luxury">Luxury</option>
+  <option value="cheap">Cheap</option>
+  <option value="dhamaka">Dhamaka</option>
+</select>
+<button onclick="make()">Make Caption</button>
+<textarea id="cap" rows="8"></textarea>
+<button onclick="copyIt()">Copy</button>
+</div>
+<script>
+function make() {
+  var co = document.getElementById("co").value;
+  var name = document.getElementById("name").value;
+  var price = Number(document.getElementById("price").value);
+  var off = Number(document.getElementById("off").value);
+  var style = document.getElementById("style").value;
+  var now = Math.round(price - price * off / 100);
+  var r = "\u20B9";
+  var cap = "";
+
+  if (style == "classic") {
+    cap = name + "\nPrice: " + r + now + " (MRP " + r + price + ")\nAvailable at " + co;
+  } else if (style == "luxury") {
+    cap = "\u{1F451} " + name + "\n\u2728 Made for those who want the best.\n" +
+      "\u{1F48E} Now " + r + now + " | MRP " + r + price + "\nExclusively at " + co;
+  } else if (style == "cheap") {
+    cap = "\u{1F4B8} " + name + " at low budget!\n" +
+      "Just " + r + now + " (was " + r + price + ")\nGet it at " + co;
+  } else {
+    cap = "\u{1F525}\u{1F525} " + name + " \u{1F525}\u{1F525}\n\u{1F4A5} MEGA DEAL! " + off + "% OFF \u{1F4A5}\n" +
+      "\u{1F4B0} Only " + r + now + " (MRP " + r + price + ")\n\u{1F69A} Fast delivery\n" +
+      "\u{1F6D2} Grab it now: " + co + " \u{1F449}\u{1F449}";
+  }
+  document.getElementById("cap").value = cap;
+}
+
+function copyIt() {
+  document.getElementById("cap").select();
+  document.execCommand("copy");
+}
+</script>
+</body>
+</html>
